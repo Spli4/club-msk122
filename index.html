@@ -1,0 +1,979 @@
+<!-- Сохрани как: index.html -->
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Level Up — компьютерный клуб и академия киберспорта</title>
+  <meta name="description" content="Level Up — Первый в Москве клуб с профессиональной академией киберспорта. Бронирование ПК, PS5 и тренировки." />
+
+  <style>
+    :root{
+      --bg:#070511;
+      --bg2:#0c0620;
+      --card: rgba(255,255,255,.05);
+      --stroke: rgba(187,134,252,.35);
+      --stroke2: rgba(255,0,214,.25);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --neon1:#bb86fc;
+      --neon2:#ff00d6;
+      --good:#40f6c4;
+      --warn:#ffd166;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --max: 1100px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(187,134,252,.18), transparent 55%),
+        radial-gradient(900px 600px at 85% 30%, rgba(255,0,214,.14), transparent 55%),
+        radial-gradient(700px 450px at 55% 90%, rgba(64,246,196,.08), transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 55%, #06040f 100%);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.22;
+      background:
+        linear-gradient(to right, rgba(187,134,252,.12) 1px, transparent 1px) 0 0/72px 72px,
+        linear-gradient(to bottom, rgba(255,0,214,.10) 1px, transparent 1px) 0 0/72px 72px;
+      mask-image: radial-gradient(900px 520px at 50% 10%, black 60%, transparent 95%);
+    }
+
+    a{ color:inherit; text-decoration:none; }
+
+    .wrap{
+      width:min(var(--max), 92vw);
+      margin-inline:auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(7,5,17,.55);
+      border-bottom: 1px solid rgba(187,134,252,.18);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+    }
+    .logo{
+      width:34px; height:34px;
+      border-radius:10px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), transparent 55%),
+        linear-gradient(135deg, rgba(187,134,252,1), rgba(255,0,214,1));
+      box-shadow: 0 0 22px rgba(187,134,252,.45), 0 0 30px rgba(255,0,214,.22);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .brand span{
+      font-size:16px;
+      text-shadow: 0 0 18px rgba(187,134,252,.55);
+    }
+    .navlinks{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .navlinks a{
+      font-size:14px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{
+      color:var(--text);
+      border-color: rgba(187,134,252,.22);
+      background: rgba(187,134,252,.06);
+    }
+
+    .hero{
+      padding:64px 0 34px;
+    }
+    .heroCard{
+      position:relative;
+      border-radius: calc(var(--radius) + 10px);
+      background:
+        radial-gradient(650px 220px at 20% 10%, rgba(187,134,252,.22), transparent 60%),
+        radial-gradient(650px 220px at 80% 30%, rgba(255,0,214,.18), transparent 65%),
+        rgba(255,255,255,.03);
+      border:1px solid rgba(187,134,252,.18);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      padding:38px 26px;
+    }
+    .heroCard::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: linear-gradient(120deg, rgba(187,134,252,.25), transparent 35%, rgba(255,0,214,.18));
+      opacity:.25;
+      pointer-events:none;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:22px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+    @media (max-width: 860px){
+      .heroGrid{ grid-template-columns:1fr; }
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height:1.05;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      text-shadow:
+        0 0 14px rgba(187,134,252,.55),
+        0 0 26px rgba(255,0,214,.22);
+    }
+    .subtitle{
+      margin:0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 60ch;
+    }
+
+    .heroBadges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    .badge{
+      font-size:13px;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(187,134,252,.22);
+      color: rgba(255,255,255,.84);
+    }
+
+    .ctaBox{
+      border-radius: var(--radius);
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,0,214,.18);
+      padding:16px;
+    }
+    .ctaTitle{
+      margin:0 0 8px;
+      font-weight:700;
+      letter-spacing:.3px;
+    }
+    .ctaText{
+      margin:0 0 12px;
+      color: var(--muted);
+      font-size:14px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight:700;
+      font-size:14px;
+      user-select:none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      text-decoration:none;
+      border:1px solid transparent;
+    }
+    .btn:active{ transform: translateY(1px); }
+
+    .btnPrimary{
+      background: linear-gradient(135deg, rgba(187,134,252,.24), rgba(255,0,214,.16));
+      border-color: rgba(187,134,252,.45);
+      box-shadow: 0 0 0 2px rgba(187,134,252,.12), 0 10px 30px rgba(187,134,252,.14);
+    }
+    .btnPrimary:hover{
+      background: linear-gradient(135deg, rgba(187,134,252,.30), rgba(255,0,214,.20));
+      border-color: rgba(255,0,214,.40);
+    }
+
+    .btnOutline{
+      background: rgba(255,255,255,.03);
+      border-color: rgba(187,134,252,.55);
+      color: rgba(255,255,255,.92);
+      box-shadow: 0 0 0 2px rgba(187,134,252,.10);
+    }
+    .btnOutline:hover{
+      border-color: rgba(255,0,214,.55);
+      box-shadow: 0 0 0 2px rgba(255,0,214,.10);
+      background: rgba(187,134,252,.06);
+    }
+
+    section{
+      padding: 30px 0;
+      scroll-margin-top: 86px;
+    }
+    .sectionTitle{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom: 14px;
+    }
+    h2{
+      margin:0;
+      font-size: 22px;
+      letter-spacing:.3px;
+      text-transform:uppercase;
+      text-shadow: 0 0 12px rgba(187,134,252,.35);
+    }
+    .sectionHint{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(187,134,252,.18);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.30);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      top:-60px; right:-80px;
+      width:220px; height:220px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,0,214,.20), transparent 60%);
+      filter: blur(1px);
+      opacity:.6;
+      pointer-events:none;
+    }
+
+    .cardTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 10px;
+      position:relative;
+      z-index:1;
+    }
+    .cardTitle{
+      margin:0;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .chip{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.82);
+      white-space:nowrap;
+    }
+
+    .price{
+      margin: 10px 0 10px;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing:.2px;
+      text-shadow: 0 0 16px rgba(187,134,252,.35);
+      position:relative;
+      z-index:1;
+    }
+    .price small{
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left:6px;
+    }
+
+    ul{
+      margin: 0 0 14px;
+      padding-left: 18px;
+      color: rgba(255,255,255,.80);
+      position:relative;
+      z-index:1;
+    }
+    li{ margin: 7px 0; color: rgba(255,255,255,.80); }
+    .note{
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+      position:relative;
+      z-index:1;
+    }
+
+    .formWrap{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){
+      .formWrap{ grid-template-columns:1fr; }
+    }
+    .formCard{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(187,134,252,.25);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    label{
+      display:block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    input, select, textarea{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid rgba(187,134,252,.28);
+      background: rgba(0,0,0,.28);
+      color: var(--text);
+      padding: 12px 12px;
+      outline:none;
+      transition: border-color .12s ease, box-shadow .12s ease;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(255,0,214,.45);
+      box-shadow: 0 0 0 3px rgba(255,0,214,.12);
+    }
+    textarea{ min-height: 92px; resize: vertical; }
+
+    .formRow{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 620px){
+      .formRow{ grid-template-columns:1fr; }
+    }
+
+    .toast{
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(64,246,196,.35);
+      background: rgba(64,246,196,.10);
+      color: rgba(255,255,255,.92);
+      display:none;
+    }
+
+    footer{
+      padding: 26px 0 40px;
+      border-top: 1px solid rgba(187,134,252,.16);
+      margin-top: 20px;
+      background: rgba(0,0,0,.18);
+    }
+    .contacts{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .contacts{ grid-template-columns:1fr; }
+    }
+    .contacts p{ margin: 8px 0; color: rgba(255,255,255,.80); }
+    .muted{ color: var(--muted); }
+    .kline{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(187,134,252,.45), rgba(255,0,214,.35), transparent);
+      margin: 10px 0 14px;
+      opacity:.7;
+    }
+
+    /* Калькулятор */
+    .calcTotalBox{
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(187,134,252,.28);
+      background: rgba(0,0,0,.22);
+    }
+    .calcTotal{
+      font-size: 22px;
+      font-weight: 900;
+      text-shadow: 0 0 14px rgba(187,134,252,.35);
+      margin: 0;
+    }
+    .calcSub{
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Карта */
+    .mapFrame{
+      width: 100%;
+      height: 280px;
+      border: 1px solid rgba(187,134,252,.25);
+      border-radius: 16px;
+      overflow:hidden;
+      background: rgba(0,0,0,.22);
+    }
+    .mapFrame iframe{
+      width:100%;
+      height:100%;
+      border:0;
+      filter: saturate(1.05) contrast(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Level Up — наверх">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Level Up</span>
+      </a>
+
+      <nav class="navlinks" aria-label="Навигация">
+        <a href="#tariffs">Тарифы</a>
+        <a href="#academy">Академия</a>
+        <a href="#subs">Абонементы</a>
+        <a href="#booking">Запись</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="heroCard">
+        <div class="heroGrid">
+          <div>
+            <h1>Level Up</h1>
+            <p class="subtitle">Первый в Москве клуб с профессиональной академией киберспорта</p>
+
+            <div class="heroBadges">
+              <span class="badge">24/7 • 00:00–00:00</span>
+              <span class="badge">Москва • м. Орехово</span>
+              <span class="badge">PC • VIP • PS5</span>
+              <span class="badge">Тренировки • Спарринги</span>
+            </div>
+          </div>
+
+          <div class="ctaBox">
+            <p class="ctaTitle">Быстрая бронь</p>
+            <p class="ctaText">Выбери тариф или направление академии — “Записаться” перекинет вниз к форме.</p>
+            <a class="btn btnPrimary" href="#booking">Перейти к заявке →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="tariffs">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>Тарифы бронирования</h2>
+          <p class="sectionHint">ПК и PS5 — бронирование на месте или через заявку</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="cardTop">
+              <h3 class="cardTitle">Standard PC</h3>
+              <span class="chip">Оптимальный</span>
+            </div>
+            <div class="price">250₽ <small>/час</small></div>
+            <ul>
+              <li>RTX 4070 • i5-13600K • 32GB RAM</li>
+              <li>Монитор 240Hz • механика • топ-гарнитура</li>
+              <li>Пакет: 5 часов — <b>1100₽</b></li>
+              <li>Пакет: 10 часов — <b>2000₽</b></li>
+            </ul>
+            <p class="note">Для тренировок, ранга, Faceit и спокойного гринда.</p>
+            <a class="btn btnOutline" href="#booking" data-pick="Standard PC">Записаться</a>
+          </article>
+
+          <article class="card">
+            <div class="cardTop">
+              <h3 class="cardTitle">VIP PC</h3>
+              <span class="chip">Максимум</span>
+            </div>
+            <div class="price">400₽ <small>/час</small></div>
+            <ul>
+              <li>RTX 4080 • i7-14700K • 32GB RAM</li>
+              <li>Монитор 360Hz • кресло премиум • тихая зона</li>
+              <li>Пакет: 5 часов — <b>1800₽</b></li>
+              <li>Пакет: 10 часов — <b>3400₽</b></li>
+            </ul>
+            <p class="note">Для турниров, стрима, дуэлей и максимального FPS.</p>
+            <a class="btn btnOutline" href="#booking" data-pick="VIP PC">Записаться</a>
+          </article>
+
+          <article class="card">
+            <div class="cardTop">
+              <h3 class="cardTitle">PS5 Zone</h3>
+              <span class="chip">Консоль</span>
+            </div>
+            <div class="price">350₽ <small>/час</small></div>
+            <ul>
+              <li>PS5 • 4K TV • DualSense</li>
+              <li>FIFA/EA FC, Mortal Kombat, Tekken и др.</li>
+              <li>Дуо: <b>500₽/час</b></li>
+              <li>Пакет: 3 часа — <b>900₽</b></li>
+            </ul>
+            <p class="note">Идеально для компании и вечерних баталий.</p>
+            <a class="btn btnOutline" href="#booking" data-pick="PS5 Zone">Записаться</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="academy">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>Академия киберспорта</h2>
+          <p class="sectionHint">Направления обучения с тренером и разбором игры</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="cardTop">
+              <h3 class="cardTitle">Counter-Strike</h3>
+              <span class="chip">Тактика</span>
+            </div>
+            <div class="price">1200₽ <small>/занятие</small></div>
+            <ul>
+              <li>Разбор демо • позиции • раскидки</li>
+              <li>Аим-рутины • коммуникация • макро</li>
+              <li>Мини-спарринги под задачи</li>
+            </ul>
+            <a class="btn btnOutline" href="#booking" data-game="Counter-Strike">Записаться</a>
+          </article>
+
+          <article class="card">
+            <div class="cardTop">
+              <h3 class="cardTitle">Dota 2</h3>
+              <span class="chip">Команда</span>
+            </div>
+            <div class="price">1200₽ <small>/занятие</small></div>
+            <ul>
+              <li>Лайнинг • тайминги • вижн</li>
+              <li>Пулы героев • драфты • макро</li>
+              <li>Реплеи + домашние задания</li>
+            </ul>
+            <a class="btn btnOutline" href="#booking" data-game="Dota 2">Записаться</a>
+          </article>
+
+          <article class="card">
+            <div class="cardTop">
+              <h3 class="cardTitle">Fortnite</h3>
+              <span class="chip">Механика</span>
+            </div>
+            <div class="price">1100₽ <small>/занятие</small></div>
+            <ul>
+              <li>Билд/эдит • мувмент • aim</li>
+              <li>Ротации • эндгейм • решения</li>
+              <li>Соло/дуо-разборы ситуаций</li>
+            </ul>
+            <a class="btn btnOutline" href="#booking" data-game="Fortnite">Записаться</a>
+          </article>
+
+          <article class="card">
+            <div class="cardTop">
+              <h3 class="cardTitle">Valorant</h3>
+              <span class="chip">Стрельба</span>
+            </div>
+            <div class="price">1200₽ <small>/занятие</small></div>
+            <ul>
+              <li>Кроссхэйр • пики • трейды</li>
+              <li>Сеты способностей • ретейки</li>
+              <li>Разбор карт и ролей</li>
+            </ul>
+            <a class="btn btnOutline" href="#booking" data-game="Valorant">Записаться</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="subs">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>Цены и абонементы</h2>
+          <p class="sectionHint">Для тех, кто хочет рост по плану</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="cardTop">
+              <h3 class="cardTitle">Базовая тренировка</h3>
+              <span class="chip">1 занятие</span>
+            </div>
+            <div class="price">1500₽ <small>/тренировка</small></div>
+            <ul>
+              <li>60–75 минут с тренером</li>
+              <li>Цель на занятие + разбор ошибок</li>
+              <li>План на неделю</li>
+            </ul>
+            <a class="btn btnOutline" href="#booking" data-pick="Базовая тренировка">Записаться</a>
+          </article>
+
+          <article class="card">
+            <div class="cardTop">
+              <h3 class="cardTitle">8 тренировок</h3>
+              <span class="chip">выгодно</span>
+            </div>
+            <div class="price">9900₽ <small>/пакет</small></div>
+            <ul>
+              <li>8 занятий (2–3 раза в неделю)</li>
+              <li>Трек прогресса и контроль навыков</li>
+              <li>Доп. разбор 1 демо/реплея</li>
+            </ul>
+            <a class="btn btnOutline" href="#booking" data-pick="Абонемент на 8 тренировок">Записаться</a>
+          </article>
+
+          <article class="card">
+            <div class="cardTop">
+              <h3 class="cardTitle">Месяц без лимита</h3>
+              <span class="chip">PRO</span>
+            </div>
+            <div class="price">24900₽ <small>/месяц</small></div>
+            <ul>
+              <li>Тренировки без ограничений по графику</li>
+              <li>Командные спарринги и разборы</li>
+              <li>Персональный план развития</li>
+            </ul>
+            <a class="btn btnOutline" href="#booking" data-pick="Месяц без лимита">Записаться</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>Забронируй компьютер или запишись на тренировку</h2>
+          <p class="sectionHint">Выбери услугу и посчитай стоимость по часам</p>
+        </div>
+
+        <div class="formWrap">
+          <div class="formCard">
+            <form id="leadForm" autocomplete="on">
+              <div class="formRow">
+                <div>
+                  <label for="fio">Имя и фамилия</label>
+                  <input id="fio" name="fio" placeholder="Например: Иван Петров" required />
+                </div>
+                <div>
+                  <label for="phone">Телефон</label>
+                  <input id="phone" name="phone" placeholder="+7 (999) 123-45-67" required />
+                </div>
+              </div>
+
+              <div class="formRow">
+                <div>
+                  <label for="game">Игра / направление</label>
+                  <select id="game" name="game" required>
+                    <option value="" selected disabled>Выбери игру</option>
+                    <option>Counter-Strike</option>
+                    <option>Dota 2</option>
+                    <option>Fortnite</option>
+                    <option>Valorant</option>
+                    <option>Другое</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="service">Что бронируем / что выбираем</label>
+                  <select id="service" name="service" required>
+                    <option value="" selected disabled>Выбери вариант</option>
+                    <option>Standard PC</option>
+                    <option>VIP PC</option>
+                    <option>PS5 Zone</option>
+                    <option>Базовая тренировка</option>
+                    <option>Абонемент на 8 тренировок</option>
+                    <option>Месяц без лимита</option>
+                    <option>Академия (уточню в комментарии)</option>
+                  </select>
+                </div>
+              </div>
+
+              <label for="comment">Комментарий (дата/время, сколько часов, ранг и т.д.)</label>
+              <textarea id="comment" name="comment" placeholder="Например: Сегодня в 19:00, 5 часов, VIP"></textarea>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                <button class="btn btnPrimary" type="submit">Отправить заявку</button>
+                <a class="btn btnOutline" href="#contacts">Смотреть контакты</a>
+              </div>
+
+              <div class="toast" id="toast" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- ПРАВЫЙ БЛОК: КАЛЬКУЛЯТОР -->
+          <div class="formCard">
+            <h3 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.3px;">Калькулятор брони</h3>
+            <div class="kline"></div>
+
+            <label for="calcService">Тариф</label>
+            <select id="calcService">
+              <option value="" selected disabled>Выбери тариф</option>
+              <option value="Standard PC">Standard PC — 250₽/час</option>
+              <option value="VIP PC">VIP PC — 400₽/час</option>
+              <option value="PS5 Zone">PS5 — 350₽/час</option>
+            </select>
+
+            <label for="calcHours">Сколько часов</label>
+            <input id="calcHours" type="number" min="1" max="24" step="1" value="1" />
+
+            <div class="calcTotalBox">
+              <p class="calcTotal">Итого: <span id="calcTotal">—</span></p>
+              <p class="calcSub">Формула: тариф × часы (без учёта пакетов/скидок).</p>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <a class="btn btnOutline" href="#booking" id="calcCopyToForm">Перенести в заявку</a>
+              <a class="btn btnPrimary" href="#tariffs">Смотреть тарифы</a>
+            </div>
+
+            <p class="muted" style="margin:12px 0 0; font-size:12px;">
+              Подсказка: если нажал “Записаться” на тарифе — калькулятор сам подставит нужный вариант.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contacts">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>Контакты</h2>
+          <p class="sectionHint">Level Up — Москва</p>
+        </div>
+
+        <div class="contacts">
+          <div class="formCard">
+            <p><b>Локация:</b> Москва, метро Орехово, ТЦ «Орехово», 1 этаж</p>
+            <p><b>Адрес (для карты):</b> ул. Генерала Белова, 43к2</p>
+            <p><b>Телефон:</b> +7 (999) 555-12-34</p>
+            <p><b>Почта:</b> infosobakalevelupacademia.ru</p>
+            <p><b>Время работы:</b> 00:00–00:00 (работаем всегда)</p>
+          </div>
+
+          <div class="formCard">
+            <h3 style="margin:0 0 8px; text-transform:uppercase; letter-spacing:.3px;">Мы на карте</h3>
+            <div class="kline"></div>
+
+            <div class="mapFrame" aria-label="Карта: ТЦ Орехово">
+              <iframe
+                title="Карта — ТЦ Орехово"
+                src="https://yandex.ru/map-widget/v1/?text=%D0%A2%D0%A6%20%D0%9E%D1%80%D0%B5%D1%85%D0%BE%D0%B2%D0%BE%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D0%B0%20%D0%91%D0%B5%D0%BB%D0%BE%D0%B2%D0%B0%2C%2043%D0%BA2&z=16"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btnOutline" href="#top">Наверх ↑</a>
+              <a class="btn btnOutline" href="#booking">К заявке ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top:14px; font-size:12px;">
+          © Level Up — учебный проект “Создание бизнес-плана компьютерного клуба”.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Справочник ставок для калькулятора
+    const RATES = {
+      "Standard PC": 250,
+      "VIP PC": 400,
+      "PS5 Zone": 350
+    };
+
+    // Элементы формы
+    const serviceSelect = document.getElementById('service');
+    const gameSelect = document.getElementById('game');
+
+    // Элементы калькулятора
+    const calcService = document.getElementById('calcService');
+    const calcHours = document.getElementById('calcHours');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcCopyToForm = document.getElementById('calcCopyToForm');
+
+    function formatRub(n){
+      if (typeof n !== "number" || !isFinite(n)) return "—";
+      return n.toLocaleString("ru-RU") + "₽";
+    }
+
+    function updateCalc(){
+      const s = calcService.value;
+      const h = Math.max(1, parseInt(calcHours.value || "1", 10));
+      calcHours.value = h;
+
+      if (!s || !RATES[s]) {
+        calcTotal.textContent = "—";
+        return;
+      }
+      const total = RATES[s] * h;
+      calcTotal.textContent = formatRub(total);
+    }
+
+    function setCalcService(value){
+      if (!value || !RATES[value]) return;
+      calcService.value = value;
+      updateCalc();
+    }
+
+    // Клик по кнопкам "Записаться" — подставляем в форму и калькулятор
+    document.querySelectorAll('[data-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-pick');
+
+        // select в форме
+        for (const opt of serviceSelect.options) {
+          if (opt.text === val) { serviceSelect.value = opt.text; break; }
+        }
+
+        // если это тариф с ценой — подставим в калькулятор
+        if (RATES[val]) setCalcService(val);
+      });
+    });
+
+    document.querySelectorAll('[data-game]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-game');
+        for (const opt of gameSelect.options) {
+          if (opt.text === val) { gameSelect.value = opt.text; break; }
+        }
+        if (!serviceSelect.value) {
+          for (const opt of serviceSelect.options) {
+            if (opt.text === "Академия (уточню в комментарии)") {
+              serviceSelect.value = opt.text;
+              break;
+            }
+          }
+        }
+      });
+    });
+
+    // Синхронизация: если пользователь выбрал тариф в форме — обновляем калькулятор
+    serviceSelect.addEventListener('change', () => {
+      const v = serviceSelect.value;
+      if (RATES[v]) setCalcService(v);
+    });
+
+    // Синхронизация: если выбрали в калькуляторе — подставим в форму
+    calcService.addEventListener('change', () => {
+      const v = calcService.value;
+      if (v && RATES[v]) {
+        serviceSelect.value = v;
+      }
+      updateCalc();
+    });
+
+    calcHours.addEventListener('input', updateCalc);
+
+    // Кнопка "Перенести в заявку"
+    calcCopyToForm.addEventListener('click', () => {
+      const s = calcService.value;
+      const h = Math.max(1, parseInt(calcHours.value || "1", 10));
+      if (s && RATES[s]) {
+        serviceSelect.value = s;
+        // аккуратно допишем часы в комментарий (если нет)
+        const comment = document.getElementById('comment');
+        const addText = `Бронь: ${s}, ${h} ч.`;
+        if (!comment.value.includes("Бронь:")) {
+          comment.value = (comment.value.trim() ? (comment.value.trim() + "\n") : "") + addText;
+        }
+      }
+      updateCalc();
+    });
+
+    // “Отправка” формы (демо)
+    const form = document.getElementById('leadForm');
+    const toast = document.getElementById('toast');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const fio = document.getElementById('fio').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const game = gameSelect.value;
+      const service = serviceSelect.value;
+      const comment = document.getElementById('comment').value.trim();
+
+      if (!fio || !phone || !game || !service) return;
+
+      toast.style.display = 'block';
+      toast.innerHTML = `
+        ✅ Заявка принята!<br>
+        <span class="muted" style="display:block;margin-top:6px;">
+          ${escapeHtml(fio)} • ${escapeHtml(phone)}<br>
+          Игра: ${escapeHtml(game)} • Выбор: ${escapeHtml(service)}${comment ? "<br>Комментарий: " + escapeHtml(comment) : ""}
+        </span>
+      `;
+
+      form.reset();
+      gameSelect.value = "";
+      serviceSelect.value = "";
+
+      // калькулятор не сбрасываем полностью — оставим как есть, но обновим итог
+      updateCalc();
+    });
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
+      }[m]));
+    }
+
+    // Стартовое обновление
+    updateCalc();
+  </script>
+</body>
+</html>
